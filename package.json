@@ -12,7 +12,7 @@
     "bibliometrics": "node scripts/update-bibliometrics.mjs"
   },
   "dependencies": {
-    "bootstrap": "^6.0.0-alpha.1"
+    "bootstrap": "^6.0.0-alpha.2"
   },
   "devDependencies": {
     "@fontsource/inter": "^5.3.0",
