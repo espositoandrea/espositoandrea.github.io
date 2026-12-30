@@ -1,7 +1,7 @@
 # Talks and seminars, shown on /talks (see talks.html). Order does not matter:
 # entries are sorted by date and grouped by year.
 
-# Talks: presentations of my own work, including invited talks.
+# Talks: presentations of my own work, including invited talks and interviews.
 #
 # - title: Title of the talk
 #   date: 2025-06-10
@@ -20,7 +20,27 @@
 #   slides: /assets/slides.pdf     # optional
 #   poster: /assets/poster.pdf     # optional: the poster itself (not the related paper)
 #   video: https://example.org     # optional
+#   audio: https://example.org/a.mp3   # optional: recording of the talk or interview
+#   audioBackup: /assets/a.mp3     # optional: used if `audio` cannot be loaded
+#   archive: https://example.org   # optional: archived copy of the event page, as a backup
+#   language: it                   # optional: language of the talk, if not English
 talks:
+  - title: Interview on Human-Centred and Explainable AI
+    date: 2026-12-30
+    type: Interview
+    language: it
+    event:
+      name: Story Time, Radio Canale Italia Puglia
+      url: https://player.story-time.it/station/radio-canale-italia-puglia
+    location:
+      en: Bari (Italy)
+      it: Bari (Italia)
+    description: >-
+      An interview, in Italian, on my research path, human-centred and explainable AI,
+      the PROTECT and GenDAI projects, and the skills we will need to live with AI.
+    audio: https://player.story-time.it/wp-content/uploads/audio/radio-canale-italia-puglia/ANDREA-ESPOSITO_POSTDOCTORAL-RESEARCHER-PRESSO-INRIA.mp3
+    audioBackup: /assets/audio/2026-12-30-story-time-interview.mp3
+    archive: https://web.archive.org/web/20261230102813/https://player.story-time.it/station/radio-canale-italia-puglia
   - title: "Automation vs Augmentation: The Need for Human-Centered Design for Symbiotic AI"
     date: 2025-04-07
     type: Poster presentation

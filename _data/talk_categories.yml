@@ -12,6 +12,10 @@
   color: primary
   types: [Invited talk]
 
+- name: Interviews
+  color: primary
+  types: [Interview]
+
 - name: TED Talks
   color: danger
   types: [TED talk]

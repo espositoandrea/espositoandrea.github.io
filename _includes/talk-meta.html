@@ -46,6 +46,12 @@
     <link itemprop="url" href="{{ talk.video }}">
 </span>
 {%- endif %}
+{%- if talk.audio %}
+<span hidden itemprop="recordedIn" itemscope itemtype="https://schema.org/AudioObject">
+    <meta itemprop="name" content="{{ talk.title | smartify | escape }}">
+    <link itemprop="contentUrl" href="{{ talk.audio | absolute_url }}">
+</span>
+{%- endif %}
 {%- if talk.description %}
 <meta itemprop="description" content="{{ talk.description | markdownify | strip_html | normalize_whitespace | escape }}">
 {%- endif %}

@@ -178,6 +178,7 @@ description: >-
                         <div class="entry-head">
                             <h4 class="entry-title">{{ talk.title | smartify }}</h4>
                             <div class="entry-badges">
+                                {% if talk.language %}<span class="tag" title="Talk language">{{ talk.language | upcase }}</span>{% endif %}
                                 {% if talk.type %}<span class="pub-type" data-color="{{ cat.color }}">{{ talk.type }}</span>{% endif %}
                                 <time class="meta text-nowrap" datetime="{{ talk.date | date: '%Y-%m-%d' }}">{{ talk.date | date: "%b %-d, %Y" }}</time>
                             </div>
@@ -214,11 +215,13 @@ description: >-
                     </div>
                     
                     <div>
-                        {% if talk.slides or talk.poster or talk.video %}
+                        {% if talk.slides or talk.poster or talk.video or talk.audio or talk.archive %}
                             <div class="entry-actions no-blank-icon">
                                 {% if talk.slides %}<a  href="{{ talk.slides | relative_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-person-chalkboard fa-fw" aria-hidden="true"></i> Slides</a>{% endif %}
                                 {% if talk.poster %}<a  href="{{ talk.poster | relative_url }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-image fa-fw" aria-hidden="true"></i> Poster</a>{% endif %}
                                 {% if talk.video %}<a  href="{{ talk.video }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-video fa-fw" aria-hidden="true"></i> Video</a>{% endif %}
+                                {% if talk.audio %}<a  href="{{ talk.audio | relative_url }}"{% if talk.audioBackup %} data-audio-backup="{{ talk.audioBackup | relative_url }}"{% endif %} target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-headphones fa-fw" aria-hidden="true"></i> Audio</a>{% endif %}
+                                {% if talk.archive %}<a  href="{{ talk.archive }}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-box-archive fa-fw" aria-hidden="true"></i> Archived page</a>{% endif %}
                             </div>
                         {% endif %}
                     </div>
@@ -400,6 +403,14 @@ description: >-
         empty.hidden = shown > 0;
         status.textContent = 'Showing ' + shown + ' of ' + total;
     }
+
+    // Points an audio link to its backup copy if the original recording cannot be loaded.
+    document.querySelectorAll('a[data-audio-backup]').forEach(function (a) {
+        var probe = new Audio();
+        probe.preload = 'metadata';
+        probe.addEventListener('error', function () { a.href = a.dataset.audioBackup; });
+        probe.src = a.href;
+    });
 
     controls.hidden = false;
     setRange(minYear, maxYear);
